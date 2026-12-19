@@ -121,6 +121,21 @@ export const HomeScreen = ({ progress, onSelectActivity, onOpenSettings, onOpenA
         </span>
       </button>
 
+      <button type="button" className="home-words-banner" onClick={() => onSelectActivity('word-builder')}>
+        <span className="home-world-icon" aria-hidden="true">🐱</span>
+        <span className="home-world-text">
+          <span className="home-world-title">Picture Word Builder</span>
+          <span className="home-world-sub">
+            C-A-T, cat! Spell and say words — Level {progress.activities['word-builder'].level} of 3
+          </span>
+        </span>
+        <span className="home-world-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      </button>
+
       <div className="home-activity-list">
         {HOME_ACTIVITIES.map((activity) => (
           <ActivityCard

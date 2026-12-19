@@ -350,9 +350,22 @@ export const ACTIVITIES: ActivityMeta[] = [
     questionsPerLevel: 6,
     levelLabels: ['Name the stage', 'What comes next?', 'Complete the cycle', 'Butterfly facts'],
   },
+  {
+    id: 'word-builder',
+    title: 'Picture Word Builder',
+    shortTitle: 'Words',
+    description: 'Spell and say 3, 4 and 5 letter words',
+    color: 'blue',
+    emoji: '🔤',
+    mode: 'words',
+    group: 'words',
+    levelCount: 3,
+    questionsPerLevel: 6,
+    levelLabels: ['3-letter words', '4-letter words', '5-letter words'],
+  },
 ];
 
-export const HOME_ACTIVITIES = ACTIVITIES.filter((activity) => activity.group !== 'path');
+export const HOME_ACTIVITIES = ACTIVITIES.filter((activity) => !activity.group);
 export const PATH_ACTIVITIES = ACTIVITIES.filter((activity) => activity.group === 'path');
 
 export const getActivity = (id: string): ActivityMeta | undefined =>
@@ -392,8 +405,8 @@ export const getEffectiveLevelCount = (
   if (activityId === 'mixed-challenge') return 1;
   // Dino Egg Match steps up by skill (how many eggs, how alike the nests are).
   if (activityId === 'dino-match' || activityId === 'speech-practice') return levelCount;
-  // Learning paths progress by skill, so parent number caps don't shorten them.
-  if (getActivity(activityId)?.group === 'path') return levelCount;
+  // Learning paths and word games progress by skill, so parent number caps don't shorten them.
+  if (getActivity(activityId)?.group) return levelCount;
   if (activityId === 'picture-addition') {
     const reachable = ADDITION_LEVEL_MAX.filter((sum) => sum <= settings.maxAdditionTotal).length;
     return Math.min(levelCount, Math.max(1, reachable));

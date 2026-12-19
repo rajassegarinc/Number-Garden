@@ -26,9 +26,10 @@ export type ActivityId =
   | 'path-measure'
   | 'path-shapes'
   | 'path-graphs'
-  | 'path-butterfly';
+  | 'path-butterfly'
+  | 'word-builder';
 
-export type ActivityMode = 'choice' | 'match' | 'order' | 'flowerline' | 'caterpillar' | 'numberline' | 'path' | 'dinomatch' | 'speech';
+export type ActivityMode = 'choice' | 'match' | 'order' | 'flowerline' | 'caterpillar' | 'numberline' | 'path' | 'dinomatch' | 'speech' | 'words';
 
 export type CardColor = 'pink' | 'yellow' | 'purple' | 'blue' | 'green';
 
@@ -50,7 +51,7 @@ export interface ActivityMeta {
   /** Sort direction for order mode — defaults to ascending when omitted. */
   orderDirection?: 'asc' | 'desc';
   /** Learning-path activities live on the Learning Paths map instead of the home list. */
-  group?: 'path';
+  group?: 'path' | 'words';
   /** Per-level labels for learning paths, which progress by skill rather than number band. */
   levelLabels?: string[];
 }
